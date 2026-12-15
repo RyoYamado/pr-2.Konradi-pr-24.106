@@ -1,0 +1,24 @@
+﻿<Window x:Class="Factory.EntryWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Style="{StaticResource {x:Type Window}}" Title="Ввод данных"
+    Width="500" MinWidth="420" MinHeight="206"
+    SizeToContent="Height" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+  <DockPanel>
+    <TextBlock DockPanel.Dock="Top" x:Name="Heading" Style="{StaticResource Title}"
+               TextWrapping="Wrap" Margin="22,16,22,14"/>
+    <Border DockPanel.Dock="Bottom" Background="{StaticResource Panel}" BorderBrush="{StaticResource Line}"
+            BorderThickness="0,1,0,0" Padding="22,13">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Content="Сохранить" IsDefault="True" Style="{StaticResource PrimaryButton}" Click="Save_Click"/>
+        <Button Content="Отмена" MinWidth="90" IsCancel="True" Margin="8,0,0,0"/>
+      </StackPanel>
+    </Border>
+    <ScrollViewer DockPanel.Dock="Bottom" VerticalScrollBarVisibility="Auto" MaxHeight="110">
+      <TextBlock x:Name="Error" Style="{StaticResource ErrorText}" Margin="22,0,22,10" AutomationProperties.LiveSetting="Polite"/>
+    </ScrollViewer>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <Grid x:Name="Form" Margin="22,0,22,10"/>
+    </ScrollViewer>
+  </DockPanel>
+</Window>
